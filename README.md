@@ -18,14 +18,7 @@
 
 <img src="assets/divider.svg" width="100%" />
 
-<!-- ═════════════════════════════  01 · ABOUT  ═════════════════════════════ -->
-<img src="assets/headers/about.svg" width="100%" alt="About me" />
-
-<p align="center">
-  <img src="assets/about-card.svg" width="100%" alt="About Sreevatshan — Backend Engineer" />
-</p>
-
-<!-- ═════════════════════════════  02 · BOOT  ═════════════════════════════ -->
+<!-- ═════════════════════════════  01 · BOOT  ═════════════════════════════ -->
 <img src="assets/headers/boot.svg" width="100%" alt="Boot sequence" />
 
 <p align="center">

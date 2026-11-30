@@ -195,89 +195,6 @@ def hero() -> str:
 
 
 # ══════════════════════════════════════════════════════════════════
-#  ABOUT CARD  — Kotlin @RestController in ember theme
-# ══════════════════════════════════════════════════════════════════
-ABOUT = {
-    "file": "Sreevatshan.kt",
-    "base": "Bengaluru, India",
-    "campus": "PES University",
-    "primary": "Backend · Spring Boot · services that scale",
-    "also_ships": [
-        "Android · Kotlin + Compose",
-        "React frontends",
-        "FastAPI + LangGraph agents",
-    ],
-}
-
-
-def about_card() -> str:
-    """Renders the 01 · ABOUT Kotlin endpoint card in the phoenix theme."""
-    W, H = 1000, 460
-    c, a = CONFIG, ABOUT
-    AN, KW, TY, ST, KY, TX = "#ff7b00", "#ff5e00", "#ffb300", "#ffd166", "#c97a45", "#f3dcc4"
-    lines = [
-        [("@RestController", AN)],
-        [("@RequestMapping", AN), ("(", TX), ('"/api"', ST), (")", TX)],
-        [("class ", KW), ("Sreevatshan", TY), (" {", TX)],
-        [],
-        [("    ", TX), ("@GetMapping", AN), ("(", TX), ('"/whoami"', ST), (")", TX)],
-        [("    ", TX), ("fun ", KW), ("whoami", TY), ("() = ", TX), ("Engineer", TY), ("(", TX)],
-        [("        ", TX), ("name", KY), ("      = ", TX), (f'"{c["full_name"]}"', ST), (",", TX)],
-        [("        ", TX), ("base", KY), ("      = ", TX), (f'"{a["base"]}"', ST), (",", TX)],
-        [("        ", TX), ("campus", KY), ("    = ", TX), (f'"{a["campus"]}"', ST), (",", TX)],
-        [("        ", TX), ("primary", KY), ("   = ", TX), (f'"{a["primary"]}"', ST), (",", TX)],
-        [("        ", TX), ("alsoShips", KY), (" = ", TX), ("listOf", TY), ("(", TX)],
-        *[
-            [("            ", TX), (f'"{item}"', ST), (",", TX)]
-            for item in a["also_ships"]
-        ],
-        [("        ),", TX)],
-        [("    )", TX)],
-        [("}", TX)],
-    ]
-    code_svg = []
-    for i, parts in enumerate(lines, 1):
-        y = 70 + (i - 1) * 23
-        spans = "".join(f'<tspan fill="{col}">{esc(txt)}</tspan>' for txt, col in parts)
-        code_svg.append(
-            f'<text x="26" y="{y}" class="ln">{i:02d}</text>'
-            f'<text x="60" y="{y}" class="cd" xml:space="preserve">{spans}</text>'
-        )
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="About {esc(c['full_name'])}">
-<defs><style>
-  {fonts_css("mono400")}
-  .bar{{font-family:JBMono,monospace;font-size:12px}}
-  .ln{{font-family:JBMono,monospace;font-size:12px;fill:#6e5040}}
-  .cd{{font-family:JBMono,monospace;font-size:13.5px}}
-  @keyframes pulse{{0%,100%{{opacity:1}}50%{{opacity:.35}}}}
-  .dot{{animation:pulse 2s ease-in-out infinite}}
-</style>
-<linearGradient id="abar" x1="0" x2="1"><stop offset="0" stop-color="#2b1208"/><stop offset="1" stop-color="#1a0c06"/></linearGradient>
-<linearGradient id="aedge" x1="0" x2="1"><stop offset="0" stop-color="#ff5e00" stop-opacity="0"/><stop offset=".5" stop-color="#ffd166"/><stop offset="1" stop-color="#ff5e00" stop-opacity="0"/></linearGradient>
-<radialGradient id="aglow" cx=".85" cy=".2" r=".7"><stop offset="0" stop-color="#ff5e00" stop-opacity=".16"/><stop offset="1" stop-color="#ff5e00" stop-opacity="0"/></radialGradient>
-<clipPath id="aclip"><rect width="{W}" height="{H}" rx="14"/></clipPath>
-</defs>
-<g clip-path="url(#aclip)">
-  <rect width="{W}" height="{H}" fill="#140a06"/>
-  <rect width="{W}" height="{H}" fill="url(#aglow)"/>
-  <rect width="{W}" height="38" fill="url(#abar)"/>
-  <circle cx="24" cy="19" r="6.5" fill="#ff5e00"/><circle cx="46" cy="19" r="6.5" fill="#ffb300"/><circle cx="68" cy="19" r="6.5" fill="#5c1a0b"/>
-  <text class="bar" x="{W / 2}" y="24" text-anchor="middle" fill="#b08a6e">{esc(a['file'])} — GET /api/whoami</text>
-  <g transform="translate(888,10)">
-    <rect width="92" height="18" rx="9" fill="#2b1208" stroke="#5c1a0b"/>
-    <circle cx="14" cy="9" r="3.5" fill="#ffb300" class="dot"/>
-    <text x="54" y="13" text-anchor="middle" class="bar" font-size="10.5" fill="#ffd166">200 OK</text>
-  </g>
-  <rect y="38" width="{W}" height="1" fill="#3a1408"/>
-  <rect y="0" width="240" height="2" fill="url(#aedge)"><animate attributeName="x" values="-240;{W}" dur="4.5s" repeatCount="indefinite"/></rect>
-  {"".join(code_svg)}
-  <rect width="{W}" height="{H}" rx="14" fill="none" stroke="#3a1408" stroke-width="2"/>
-</g>
-</svg>"""
-
-
-# ══════════════════════════════════════════════════════════════════
 #  SPRING BOOT TERMINAL  — the profile literally boots up
 # ══════════════════════════════════════════════════════════════════
 BANNER_ART = [
@@ -302,7 +219,7 @@ def _log(level, logger, msg):
 def terminal() -> str:
     c = CONFIG
     prompt = [(f"{c['handle']}@phoenix", "#ffb300"), (":", "#f3dcc4"), ("~", "#ff7b00"), ("$ ", "#f3dcc4")]
-    # (segments, kind)  kind: 'type' = typed command, 'out' = printed output, 'gap' = blank line
+    # (segments, kind[, highlight_value])
     script = [
         (prompt + [("./gradlew bootRun", "#fff4d6")], "type"),
         ([], "gap"),
@@ -319,6 +236,8 @@ def terminal() -> str:
         (prompt + [("curl -s localhost:8080/api/whoami | jq", "#fff4d6")], "type"),
         ([("{", "#f3dcc4")], "out"),
         ([('  "name"', "#ffb300"), (": ", "#f3dcc4"), (f'"{c["full_name"]}"', "#ffd166"), (",", "#f3dcc4")], "out"),
+        ([('  "base"', "#ff7b00"), (": ", "#f3dcc4"), ('"Bengaluru, India"', "#fff4d6"), (",", "#f3dcc4")], "hi"),
+        ([('  "university"', "#ff7b00"), (": ", "#f3dcc4"), ('"PES University"', "#fff4d6"), (",", "#f3dcc4")], "hi"),
         ([('  "focus"', "#ffb300"), (": ", "#f3dcc4"), ('["Spring Boot", "Android/Kotlin", "AI agents"]', "#ffd166"), (",", "#f3dcc4")], "out"),
         ([('  "status"', "#ffb300"), (": ", "#f3dcc4"), ('"RISING"', "#ff5e00")], "out"),
         ([("}", "#f3dcc4")], "out"),
@@ -327,41 +246,75 @@ def terminal() -> str:
 
     W, LH, PAD_X, TOP = 1000, 20, 28, 66
     H = TOP + LH * len(script) + 26
-    T = 17.0  # full loop, seconds
     CHAR_W = 8.4  # JetBrains Mono @ 14px
-    css, rows = [], []
+
+    # First pass: compute exact timeline so we can hold 5s after full load
     t = 0.6
+    events = []
     for i, (segs, kind) in enumerate(script):
+        t_start = t
+        if kind == "type":
+            cmd_len = sum(len(s_) for s_, _ in segs[4:])
+            dur = 0.055 * cmd_len + 0.2
+            t += dur + 0.45
+            events.append((i, segs, kind, t_start, t_start + dur))
+        elif kind == "cursor":
+            events.append((i, segs, kind, t_start, None))
+        else:
+            t += 0.16 if kind == "out" else 0.1
+            events.append((i, segs, kind, t_start, None))
+
+    t_done = t
+    hold_end = t_done + 5.0
+    fade_end = hold_end + 0.5
+    T = fade_end + 0.3
+
+    p_hold = hold_end / T * 100
+    p_fade = fade_end / T * 100
+
+    css, rows = [], []
+    for i, segs, kind, t_start, t_type_end in events:
         y = TOP + i * LH
         text = "".join(
             f'<tspan fill="{col}">{esc(txt)}</tspan>' for txt, col in segs
         ) if segs else ""
-        start = t / T * 100
+        start = t_start / T * 100
         css.append(
-            f"@keyframes L{i}{{0%,{start:.2f}%{{opacity:0}}{start + 0.01:.2f}%,95%{{opacity:1}}98%,100%{{opacity:0}}}}"
+            f"@keyframes L{i}{{0%,{start:.2f}%{{opacity:0}}{start + 0.01:.2f}%,{p_hold:.2f}%{{opacity:1}}{p_fade:.2f}%,100%{{opacity:0}}}}"
         )
-        row = f'<text class="t" x="{PAD_X}" y="{y}" style="animation:L{i} {T}s infinite" xml:space="preserve">{text}</text>'
+        hi_box = ""
+        if kind == "hi":
+            pre_len = sum(len(s_) for s_, _ in segs[:2])
+            val_len = len(segs[2][0])
+            hx = PAD_X + pre_len * CHAR_W - 4
+            hw = val_len * CHAR_W + 8
+            hi_box = (
+                f'<rect x="{hx:.1f}" y="{y - 14.5:.1f}" width="{hw:.1f}" height="19" rx="4" '
+                f'fill="#ff5e00" fill-opacity=".18" stroke="#ff7b00" stroke-opacity=".55" stroke-width="1" '
+                f'style="opacity:0;animation:L{i} {T:.2f}s infinite"/>'
+            )
+        row = hi_box + f'<text class="t" x="{PAD_X}" y="{y}" style="animation:L{i} {T:.2f}s infinite" xml:space="preserve">{text}</text>'
         if kind == "type":
             pre = sum(len(s_) for s_, _ in segs[:4])
             cmd = sum(len(s_) for s_, _ in segs[4:])
             x0 = PAD_X + pre * CHAR_W
-            dur = 0.055 * cmd + 0.2
-            a, b = start, (t + dur) / T * 100
+            a, b = start, t_type_end / T * 100
             css.append(
                 f"@keyframes C{i}{{0%,{a:.2f}%{{transform:translateX(0);animation-timing-function:steps({cmd},end)}}"
                 f"{b:.2f}%,100%{{transform:translateX({cmd * CHAR_W:.1f}px)}}}}"
+                f"@keyframes TC{i}{{0%,{a:.2f}%{{opacity:0}}{a + 0.01:.2f}%,{b:.2f}%{{opacity:1}}{b + 0.01:.2f}%,100%{{opacity:0}}}}"
             )
             row += (
-                f'<g style="animation:C{i} {T}s infinite">'
+                f'<g style="animation:C{i} {T:.2f}s infinite">'
                 f'<rect x="{x0:.1f}" y="{y - 15}" width="{W}" height="{LH}" fill="#140a06"/>'
-                f'<rect x="{x0:.1f}" y="{y - 14}" width="8.4" height="17" fill="#ffb300" style="animation:L{i} {T}s infinite"/></g>'
+                f'<rect x="{x0:.1f}" y="{y - 14}" width="8.4" height="17" fill="#ffb300" style="opacity:0;animation:TC{i} {T:.2f}s infinite"/></g>'
             )
-            t += dur + 0.45
         elif kind == "cursor":
             x0 = PAD_X + sum(len(s_) for s_, _ in segs) * CHAR_W
-            row += f'<rect class="blink" x="{x0:.1f}" y="{y - 14}" width="8.4" height="17" fill="#ffb300" style="animation:L{i} {T}s infinite"/>'
-        else:
-            t += 0.16 if kind == "out" else 0.1
+            row += (
+                f'<g style="opacity:0;animation:L{i} {T:.2f}s infinite">'
+                f'<rect class="blink" x="{x0:.1f}" y="{y - 14}" width="8.4" height="17" fill="#ffb300"/></g>'
+            )
         rows.append(row)
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Spring Boot style boot log for {esc(c['name'])}">
@@ -370,7 +323,7 @@ def terminal() -> str:
   .t{{font-family:JBMono,monospace;font-size:14px;opacity:0}}
   .bar{{font-family:JBMono,monospace;font-size:12px}}
   @keyframes blink{{0%,49%{{fill-opacity:1}}50%,100%{{fill-opacity:0}}}}
-  .blink{{fill-opacity:1}}
+  .blink{{fill-opacity:1;animation:blink 1.1s step-end infinite}}
   {"".join(css)}
 </style>
 <linearGradient id="tbar" x1="0" x2="1"><stop offset="0" stop-color="#2b1208"/><stop offset="1" stop-color="#1a0c06"/></linearGradient>
@@ -611,13 +564,12 @@ PROJECTS = [
 ]
 
 SECTIONS = [
-    ("about", "ABOUT ME", "01 / whoami"),
-    ("boot", "BOOT SEQUENCE", "02 / ./gradlew bootRun"),
-    ("arsenal", "TECH ARSENAL", "03 / stack"),
-    ("projects", "FEATURED BUILDS", "04 / projects"),
-    ("forge", "THE FORGE", "05 / stats"),
-    ("inferno", "INFERNO", "06 / contributions"),
-    ("connect", "SUMMON ME", "07 / contact"),
+    ("boot", "BOOT SEQUENCE", "01 / ./gradlew bootRun"),
+    ("arsenal", "TECH ARSENAL", "02 / stack"),
+    ("projects", "FEATURED BUILDS", "03 / projects"),
+    ("forge", "THE FORGE", "04 / stats"),
+    ("inferno", "INFERNO", "05 / contributions"),
+    ("connect", "SUMMON ME", "06 / contact"),
 ]
 
 SOCIAL_ICONS = [
@@ -647,7 +599,6 @@ def social_icon(label: str, path_d: str) -> str:
 def main():
     out = {
         "phoenix-hero.svg": hero(),
-        "about-card.svg": about_card(),
         "boot-terminal.svg": terminal(),
         "divider.svg": divider(),
         "footer.svg": footer(),
