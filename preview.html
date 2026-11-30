@@ -32,6 +32,13 @@
       .then(md => {
         const out = document.getElementById("out");
         out.innerHTML = window.marked ? marked.parse(md) : `<pre>${md.replace(/[<>&]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))}</pre>`;
+        const bust = Date.now();
+        out.querySelectorAll("img").forEach(img => {
+          const src = img.getAttribute("src");
+          if (src && !src.startsWith("http") && !src.startsWith("data:")) {
+            img.src = src.split("?")[0] + "?" + bust;
+          }
+        });
         if (window.hljs) {
           out.querySelectorAll("pre code").forEach(el => {
             try { hljs.highlightElement(el); } catch {}
