@@ -265,7 +265,7 @@ def terminal() -> str:
             events.append((i, segs, kind, t_start, None))
 
     t_done = t
-    hold_end = t_done + 5.0
+    hold_end = t_done + 2.0
     fade_end = hold_end + 0.5
     T = fade_end + 0.3
 
