@@ -1,0 +1,47 @@
+<!doctype html>
+<!--
+  Local preview of README.md, styled like GitHub's dark theme.
+    python scripts/forge.py --demo      # (optional) make demo stats so nothing is blank
+    python -m http.server 8000          # then open http://localhost:8000/preview.html
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>🔥 profile preview</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5/github-markdown-dark.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11/styles/github-dark.min.css" />
+  <style>
+    body { background: #0d1117; margin: 0; }
+    .frame { max-width: 900px; margin: 32px auto; border: 1px solid #30363d; border-radius: 8px; }
+    .bar { padding: 10px 16px; color: #8b949e; font: 12px ui-monospace, monospace; border-bottom: 1px solid #30363d; }
+    .markdown-body { padding: 24px 32px; }
+    .err { color: #ff7b00; font: 14px ui-monospace, monospace; padding: 24px; }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <div class="bar">sreevats30 / README.md</div>
+    <article id="out" class="markdown-body">loading…</article>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11/highlight.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11/languages/kotlin.min.js"></script>
+  <script>
+    fetch("README.md?" + Date.now())
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(md => {
+        const out = document.getElementById("out");
+        out.innerHTML = window.marked ? marked.parse(md) : `<pre>${md.replace(/[<>&]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))}</pre>`;
+        if (window.hljs) {
+          out.querySelectorAll("pre code").forEach(el => {
+            try { hljs.highlightElement(el); } catch {}
+          });
+        }
+      })
+      .catch(err => {
+        document.getElementById("out").innerHTML =
+          `<div class="err">Couldn't load README.md (${err?.message || err}) — serve this folder first:<br><br>python -m http.server 8000<br>then open http://localhost:8000/preview.html</div>`;
+      });
+  </script>
+</body>
+</html>

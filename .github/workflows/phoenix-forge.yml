@@ -1,0 +1,43 @@
+name: Phoenix Forge 🔥
+
+# Regenerates generated/phoenix-stats.svg + generated/phoenix-inferno.svg
+# from your live GitHub data, then commits them back to the repo.
+on:
+  schedule:
+    - cron: "17 */12 * * *"      # twice a day
+  workflow_dispatch:              # "Run workflow" button in the Actions tab
+  push:
+    branches: [main]
+    paths-ignore: ["generated/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: phoenix-forge
+  cancel-in-progress: true
+
+jobs:
+  forge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Forge stats + inferno graph
+        env:
+          # Optional: add a classic PAT (read:user) as secret PHOENIX_TOKEN to
+          # include private contributions. Otherwise the built-in token is used.
+          GITHUB_TOKEN: ${{ secrets.PHOENIX_TOKEN || secrets.GITHUB_TOKEN }}
+        run: python3 scripts/forge.py --user "${{ github.repository_owner }}"
+
+      - name: Commit the fresh fire
+        run: |
+          git config user.name  "phoenix-forge[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add generated
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+          else
+            git commit -m "🔥 forge: refresh stats [skip ci]"
+            git push
+          fi

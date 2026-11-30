@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 24" width="1000" height="24">
+<defs><linearGradient id="dl" x1="0" x2="1"><stop offset="0" stop-color="#ff5e00" stop-opacity="0"/><stop offset=".5" stop-color="#ff7b00"/><stop offset="1" stop-color="#ff5e00" stop-opacity="0"/></linearGradient>
+<radialGradient id="sp"><stop offset="0" stop-color="#fff4d6"/><stop offset=".4" stop-color="#ffb300"/><stop offset="1" stop-color="#ff5e00" stop-opacity="0"/></radialGradient></defs>
+<rect y="11" width="1000" height="2" fill="url(#dl)"/>
+<path d="M491.0,12 L500.0,3 L509.0,12 L500.0,21 Z" fill="#ffb300"/>
+<circle cy="12" r="10" fill="url(#sp)"><animate attributeName="cx" values="0;1000" dur="5s" repeatCount="indefinite"/></circle>
+</svg>
