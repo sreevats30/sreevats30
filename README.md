@@ -120,12 +120,12 @@ class Sreevatshan {
 <img src="assets/headers/connect.svg" width="100%" alt="Summon me" />
 
 <p align="center">
-  <a href="https://github.com/sreevats30"><img src="https://img.shields.io/badge/GitHub-sreevats30-ff7b00?style=for-the-badge&logo=github&logoColor=white&labelColor=1a0c06" /></a>
-  <a href="https://www.linkedin.com/in/sreevatshan-s-9a3873393/"><img src="https://img.shields.io/badge/LinkedIn-connect-ff7b00?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=1a0c06" /></a>
+  <a href="https://github.com/sreevats30"><img src="assets/icons/github.svg" width="48" height="48" alt="GitHub" /></a>&nbsp;&nbsp;
+  <a href="https://www.linkedin.com/in/sreevatshan-s-9a3873393/"><img src="assets/icons/linkedin.svg" width="48" height="48" alt="LinkedIn" /></a>
   <!-- Uncomment + fill in the ones you want:
-  <a href="mailto:YOU@example.com"><img src="https://img.shields.io/badge/Email-summon-ff7b00?style=for-the-badge&logo=gmail&logoColor=white&labelColor=1a0c06" /></a>
-  <a href="https://leetcode.com/YOUR-HANDLE"><img src="https://img.shields.io/badge/LeetCode-grind-ff7b00?style=for-the-badge&logo=leetcode&logoColor=white&labelColor=1a0c06" /></a>
-  <a href="https://instagram.com/YOUR-HANDLE"><img src="https://img.shields.io/badge/Instagram-follow-ff7b00?style=for-the-badge&logo=instagram&logoColor=white&labelColor=1a0c06" /></a>
+  &nbsp;&nbsp;<a href="mailto:YOU@example.com"><img src="assets/icons/email.svg" width="48" height="48" alt="Email" /></a>
+  &nbsp;&nbsp;<a href="https://leetcode.com/YOUR-HANDLE"><img src="assets/icons/leetcode.svg" width="48" height="48" alt="LeetCode" /></a>
+  &nbsp;&nbsp;<a href="https://instagram.com/YOUR-HANDLE"><img src="assets/icons/instagram.svg" width="48" height="48" alt="Instagram" /></a>
   -->
 </p>
 
