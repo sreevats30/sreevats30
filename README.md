@@ -21,44 +21,9 @@
 <!-- ═════════════════════════════  01 · ABOUT  ═════════════════════════════ -->
 <img src="assets/headers/about.svg" width="100%" alt="About me" />
 
-```kotlin
-@RestController
-@RequestMapping("/api")
-class Sreevatshan {
-
-    @GetMapping("/whoami")
-    fun whoami() = Engineer(
-        name      = "Sreevatshan S",
-        base      = "Bengaluru, India",
-        campus    = "PES University",
-        primary   = "Backend · Spring Boot · services that scale",
-        alsoShips = listOf(
-            "Android · Kotlin + Compose",
-            "React frontends",
-            "FastAPI + LangGraph agents",
-        ),
-    )
-}
-```
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-**⚙️ Backend-first** — Spring Boot, clean REST, data that doesn't lie<br/>
-**📱 Mobile** — Kotlin, Jetpack Compose, on-device ML with MediaPipe<br/>
-**🧠 AI** — agent graphs with LangGraph, served over FastAPI
-
-</td>
-<td width="50%" valign="top">
-
-**🛡️ Security-curious** — static APK analysis, capture-the-flag nights<br/>
-**🎨 Full-stack when needed** — React + TypeScript frontends<br/>
-**🔥 Philosophy** — ship it, break it, learn, rise from the logs
-
-</td>
-</tr>
-</table>
+<p align="center">
+  <img src="assets/about-card.svg" width="100%" alt="About Sreevatshan — Backend Engineer" />
+</p>
 
 <!-- ═════════════════════════════  02 · BOOT  ═════════════════════════════ -->
 <img src="assets/headers/boot.svg" width="100%" alt="Boot sequence" />

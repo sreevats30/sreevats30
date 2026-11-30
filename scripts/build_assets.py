@@ -195,6 +195,125 @@ def hero() -> str:
 
 
 # ══════════════════════════════════════════════════════════════════
+#  ABOUT CARD  — Kotlin @RestController + focus pillars in ember theme
+# ══════════════════════════════════════════════════════════════════
+ABOUT = {
+    "file": "Sreevatshan.kt",
+    "base": "Bengaluru, India",
+    "campus": "PES University",
+    "primary": "Backend · Spring Boot · services that scale",
+    "also_ships": [
+        "Android · Kotlin + Compose",
+        "React frontends",
+        "FastAPI + LangGraph agents",
+    ],
+    "pillars": [
+        [
+            ("Backend-first", "Spring Boot, clean REST, data that doesn't lie"),
+            ("Mobile", "Kotlin, Jetpack Compose, on-device ML with MediaPipe"),
+            ("AI", "agent graphs with LangGraph, served over FastAPI"),
+        ],
+        [
+            ("Security-curious", "static APK analysis, capture-the-flag nights"),
+            ("Full-stack when needed", "React + TypeScript frontends"),
+            ("Philosophy", "ship it, break it, learn, rise from the logs"),
+        ],
+    ],
+}
+
+
+def about_card() -> str:
+    """Renders the 01 · ABOUT Kotlin endpoint + focus cards in the phoenix theme."""
+    W, CODE_H, GAP, CARD_H = 1000, 460, 18, 200
+    H = CODE_H + GAP + CARD_H
+    c, a = CONFIG, ABOUT
+    AN, KW, TY, ST, KY, TX = "#ff7b00", "#ff5e00", "#ffb300", "#ffd166", "#c97a45", "#f3dcc4"
+    lines = [
+        [("@RestController", AN)],
+        [("@RequestMapping", AN), ("(", TX), ('"/api"', ST), (")", TX)],
+        [("class ", KW), ("Sreevatshan", TY), (" {", TX)],
+        [],
+        [("    ", TX), ("@GetMapping", AN), ("(", TX), ('"/whoami"', ST), (")", TX)],
+        [("    ", TX), ("fun ", KW), ("whoami", TY), ("() = ", TX), ("Engineer", TY), ("(", TX)],
+        [("        ", TX), ("name", KY), ("      = ", TX), (f'"{c["full_name"]}"', ST), (",", TX)],
+        [("        ", TX), ("base", KY), ("      = ", TX), (f'"{a["base"]}"', ST), (",", TX)],
+        [("        ", TX), ("campus", KY), ("    = ", TX), (f'"{a["campus"]}"', ST), (",", TX)],
+        [("        ", TX), ("primary", KY), ("   = ", TX), (f'"{a["primary"]}"', ST), (",", TX)],
+        [("        ", TX), ("alsoShips", KY), (" = ", TX), ("listOf", TY), ("(", TX)],
+        *[
+            [("            ", TX), (f'"{item}"', ST), (",", TX)]
+            for item in a["also_ships"]
+        ],
+        [("        ),", TX)],
+        [("    )", TX)],
+        [("}", TX)],
+    ]
+    code_svg = []
+    for i, parts in enumerate(lines, 1):
+        y = 70 + (i - 1) * 23
+        spans = "".join(f'<tspan fill="{col}">{esc(txt)}</tspan>' for txt, col in parts)
+        code_svg.append(
+            f'<text x="26" y="{y}" class="ln">{i:02d}</text>'
+            f'<text x="60" y="{y}" class="cd" xml:space="preserve">{spans}</text>'
+        )
+
+    cw = (W - GAP) // 2
+    pillars_svg = []
+    for col_idx, group in enumerate(a["pillars"]):
+        gx = col_idx * (cw + GAP)
+        items = []
+        for row_idx, (title, desc) in enumerate(group):
+            iy = 44 + row_idx * 58
+            items.append(
+                f'<text x="26" y="{iy}" class="pt"><tspan fill="#ff7b00">▸ </tspan>{esc(title)}</text>'
+                f'<text x="42" y="{iy + 21}" class="pd">{esc(desc)}</text>'
+            )
+        pillars_svg.append(
+            f'<g transform="translate({gx},{CODE_H + GAP})">'
+            f'<rect width="{cw}" height="{CARD_H}" rx="14" fill="#120906"/>'
+            f'<rect width="{cw}" height="{CARD_H}" rx="14" fill="url(#aglow)"/>'
+            f'{"".join(items)}'
+            f'<rect width="{cw}" height="{CARD_H}" rx="14" fill="none" stroke="#3a1408" stroke-width="2"/>'
+            f'</g>'
+        )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="About {esc(c['full_name'])}">
+<defs><style>
+  {fonts_css("mono400", "mono700")}
+  .bar{{font-family:JBMono,monospace;font-size:12px}}
+  .ln{{font-family:JBMono,monospace;font-size:12px;fill:#6e5040}}
+  .cd{{font-family:JBMono,monospace;font-size:13.5px}}
+  .pt{{font-family:JBMono,monospace;font-weight:700;font-size:13.5px;fill:#ffd166}}
+  .pd{{font-family:JBMono,monospace;font-size:12px;fill:#f3dcc4}}
+  @keyframes pulse{{0%,100%{{opacity:1}}50%{{opacity:.35}}}}
+  .dot{{animation:pulse 2s ease-in-out infinite}}
+</style>
+<linearGradient id="abar" x1="0" x2="1"><stop offset="0" stop-color="#2b1208"/><stop offset="1" stop-color="#1a0c06"/></linearGradient>
+<linearGradient id="aedge" x1="0" x2="1"><stop offset="0" stop-color="#ff5e00" stop-opacity="0"/><stop offset=".5" stop-color="#ffd166"/><stop offset="1" stop-color="#ff5e00" stop-opacity="0"/></linearGradient>
+<radialGradient id="aglow" cx=".85" cy=".2" r=".7"><stop offset="0" stop-color="#ff5e00" stop-opacity=".16"/><stop offset="1" stop-color="#ff5e00" stop-opacity="0"/></radialGradient>
+<clipPath id="aclip"><rect width="{W}" height="{CODE_H}" rx="14"/></clipPath>
+</defs>
+<g clip-path="url(#aclip)">
+  <rect width="{W}" height="{CODE_H}" fill="#140a06"/>
+  <rect width="{W}" height="{CODE_H}" fill="url(#aglow)"/>
+  <rect width="{W}" height="38" fill="url(#abar)"/>
+  <circle cx="24" cy="19" r="6.5" fill="#ff5e00"/><circle cx="46" cy="19" r="6.5" fill="#ffb300"/><circle cx="68" cy="19" r="6.5" fill="#5c1a0b"/>
+  <text class="bar" x="{W / 2}" y="24" text-anchor="middle" fill="#b08a6e">{esc(a['file'])} — GET /api/whoami</text>
+  <g transform="translate(888,10)">
+    <rect width="92" height="18" rx="9" fill="#2b1208" stroke="#5c1a0b"/>
+    <circle cx="14" cy="9" r="3.5" fill="#ffb300" class="dot"/>
+    <text x="54" y="13" text-anchor="middle" class="bar" font-size="10.5" fill="#ffd166">200 OK</text>
+  </g>
+  <rect y="38" width="{W}" height="1" fill="#3a1408"/>
+  <rect y="0" width="240" height="2" fill="url(#aedge)"><animate attributeName="x" values="-240;{W}" dur="4.5s" repeatCount="indefinite"/></rect>
+  {"".join(code_svg)}
+  <rect width="{W}" height="{CODE_H}" rx="14" fill="none" stroke="#3a1408" stroke-width="2"/>
+</g>
+{"".join(pillars_svg)}
+</svg>"""
+
+
+# ══════════════════════════════════════════════════════════════════
 #  SPRING BOOT TERMINAL  — the profile literally boots up
 # ══════════════════════════════════════════════════════════════════
 BANNER_ART = [
@@ -564,6 +683,7 @@ def social_icon(label: str, path_d: str) -> str:
 def main():
     out = {
         "phoenix-hero.svg": hero(),
+        "about-card.svg": about_card(),
         "boot-terminal.svg": terminal(),
         "divider.svg": divider(),
         "footer.svg": footer(),
