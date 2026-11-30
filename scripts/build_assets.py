@@ -195,7 +195,7 @@ def hero() -> str:
 
 
 # ══════════════════════════════════════════════════════════════════
-#  ABOUT CARD  — Kotlin @RestController + focus pillars in ember theme
+#  ABOUT CARD  — Kotlin @RestController in ember theme
 # ══════════════════════════════════════════════════════════════════
 ABOUT = {
     "file": "Sreevatshan.kt",
@@ -207,25 +207,12 @@ ABOUT = {
         "React frontends",
         "FastAPI + LangGraph agents",
     ],
-    "pillars": [
-        [
-            ("Backend-first", "Spring Boot, clean REST, data that doesn't lie"),
-            ("Mobile", "Kotlin, Jetpack Compose, on-device ML with MediaPipe"),
-            ("AI", "agent graphs with LangGraph, served over FastAPI"),
-        ],
-        [
-            ("Security-curious", "static APK analysis, capture-the-flag nights"),
-            ("Full-stack when needed", "React + TypeScript frontends"),
-            ("Philosophy", "ship it, break it, learn, rise from the logs"),
-        ],
-    ],
 }
 
 
 def about_card() -> str:
-    """Renders the 01 · ABOUT Kotlin endpoint + focus cards in the phoenix theme."""
-    W, CODE_H, GAP, CARD_H = 1000, 460, 18, 200
-    H = CODE_H + GAP + CARD_H
+    """Renders the 01 · ABOUT Kotlin endpoint card in the phoenix theme."""
+    W, H = 1000, 460
     c, a = CONFIG, ABOUT
     AN, KW, TY, ST, KY, TX = "#ff7b00", "#ff5e00", "#ffb300", "#ffd166", "#c97a45", "#f3dcc4"
     lines = [
@@ -257,45 +244,23 @@ def about_card() -> str:
             f'<text x="60" y="{y}" class="cd" xml:space="preserve">{spans}</text>'
         )
 
-    cw = (W - GAP) // 2
-    pillars_svg = []
-    for col_idx, group in enumerate(a["pillars"]):
-        gx = col_idx * (cw + GAP)
-        items = []
-        for row_idx, (title, desc) in enumerate(group):
-            iy = 44 + row_idx * 58
-            items.append(
-                f'<text x="26" y="{iy}" class="pt"><tspan fill="#ff7b00">▸ </tspan>{esc(title)}</text>'
-                f'<text x="42" y="{iy + 21}" class="pd">{esc(desc)}</text>'
-            )
-        pillars_svg.append(
-            f'<g transform="translate({gx},{CODE_H + GAP})">'
-            f'<rect width="{cw}" height="{CARD_H}" rx="14" fill="#120906"/>'
-            f'<rect width="{cw}" height="{CARD_H}" rx="14" fill="url(#aglow)"/>'
-            f'{"".join(items)}'
-            f'<rect width="{cw}" height="{CARD_H}" rx="14" fill="none" stroke="#3a1408" stroke-width="2"/>'
-            f'</g>'
-        )
-
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="About {esc(c['full_name'])}">
 <defs><style>
-  {fonts_css("mono400", "mono700")}
+  {fonts_css("mono400")}
   .bar{{font-family:JBMono,monospace;font-size:12px}}
   .ln{{font-family:JBMono,monospace;font-size:12px;fill:#6e5040}}
   .cd{{font-family:JBMono,monospace;font-size:13.5px}}
-  .pt{{font-family:JBMono,monospace;font-weight:700;font-size:13.5px;fill:#ffd166}}
-  .pd{{font-family:JBMono,monospace;font-size:12px;fill:#f3dcc4}}
   @keyframes pulse{{0%,100%{{opacity:1}}50%{{opacity:.35}}}}
   .dot{{animation:pulse 2s ease-in-out infinite}}
 </style>
 <linearGradient id="abar" x1="0" x2="1"><stop offset="0" stop-color="#2b1208"/><stop offset="1" stop-color="#1a0c06"/></linearGradient>
 <linearGradient id="aedge" x1="0" x2="1"><stop offset="0" stop-color="#ff5e00" stop-opacity="0"/><stop offset=".5" stop-color="#ffd166"/><stop offset="1" stop-color="#ff5e00" stop-opacity="0"/></linearGradient>
 <radialGradient id="aglow" cx=".85" cy=".2" r=".7"><stop offset="0" stop-color="#ff5e00" stop-opacity=".16"/><stop offset="1" stop-color="#ff5e00" stop-opacity="0"/></radialGradient>
-<clipPath id="aclip"><rect width="{W}" height="{CODE_H}" rx="14"/></clipPath>
+<clipPath id="aclip"><rect width="{W}" height="{H}" rx="14"/></clipPath>
 </defs>
 <g clip-path="url(#aclip)">
-  <rect width="{W}" height="{CODE_H}" fill="#140a06"/>
-  <rect width="{W}" height="{CODE_H}" fill="url(#aglow)"/>
+  <rect width="{W}" height="{H}" fill="#140a06"/>
+  <rect width="{W}" height="{H}" fill="url(#aglow)"/>
   <rect width="{W}" height="38" fill="url(#abar)"/>
   <circle cx="24" cy="19" r="6.5" fill="#ff5e00"/><circle cx="46" cy="19" r="6.5" fill="#ffb300"/><circle cx="68" cy="19" r="6.5" fill="#5c1a0b"/>
   <text class="bar" x="{W / 2}" y="24" text-anchor="middle" fill="#b08a6e">{esc(a['file'])} — GET /api/whoami</text>
@@ -307,9 +272,8 @@ def about_card() -> str:
   <rect y="38" width="{W}" height="1" fill="#3a1408"/>
   <rect y="0" width="240" height="2" fill="url(#aedge)"><animate attributeName="x" values="-240;{W}" dur="4.5s" repeatCount="indefinite"/></rect>
   {"".join(code_svg)}
-  <rect width="{W}" height="{CODE_H}" rx="14" fill="none" stroke="#3a1408" stroke-width="2"/>
+  <rect width="{W}" height="{H}" rx="14" fill="none" stroke="#3a1408" stroke-width="2"/>
 </g>
-{"".join(pillars_svg)}
 </svg>"""
 
 
@@ -317,11 +281,11 @@ def about_card() -> str:
 #  SPRING BOOT TERMINAL  — the profile literally boots up
 # ══════════════════════════════════════════════════════════════════
 BANNER_ART = [
-    r"    ____  __  ______  _______   _______  __",
-    r"   / __ \/ / / / __ \/ ____/ | / /  _/ |/ /",
-    r"  / /_/ / /_/ / / / / __/ /  |/ // / |   / ",
-    r" / ____/ __  / /_/ / /___/ /|  // / /   |  ",
-    r"/_/   /_/ /_/\____/_____/_/ |_/___//_/|_|  ",
+    r"   _____ ____  _____________    _____  ___________ __  _____    _   __",
+    r"  / ___// __ \/ ____/ ____/ |  / /   |/_  __/ ___// / / /   |  / | / /",
+    r"  \__ \/ /_/ / __/ / __/  | | / / /| | / /  \__ \/ /_/ / /| | /  |/ / ",
+    r" ___/ / _, _/ /___/ /___  | |/ / ___ |/ /  ___/ / __  / ___ |/ /|  /  ",
+    r"/____/_/ |_/_____/_____/  |___/_/  |_/_/  /____/_/ /_/_/  |_/_/ |_/   ",
 ]
 
 
