@@ -343,105 +343,6 @@ def terminal() -> str:
 
 
 # ══════════════════════════════════════════════════════════════════
-#  PROJECT CARDS
-# ══════════════════════════════════════════════════════════════════
-def _emblem(kind: str) -> str:
-    """Little glowing sigils drawn on the right side of each card."""
-    if kind == "spine":
-        segs = []
-        for i in range(7):
-            y = -78 + i * 24
-            w = 34 - abs(i - 3) * 3
-            segs.append(
-                f'<rect x="{-w / 2}" y="{y}" width="{w}" height="16" rx="7" fill="url(#cardHot)">'
-                f'<animate attributeName="opacity" values=".45;1;.45" dur="2.4s" begin="{i * 0.18:.2f}s" repeatCount="indefinite"/></rect>'
-                f'<path d="M{-w / 2 - 14},{y + 8} L{-w / 2},{y + 8} M{w / 2},{y + 8} L{w / 2 + 14},{y + 8}" stroke="#ff7b00" stroke-width="3" stroke-linecap="round" opacity=".6"/>'
-            )
-        # head + arms of a pose figure
-        return (
-            '<circle cx="0" cy="-104" r="14" fill="none" stroke="#ffd166" stroke-width="3"/>'
-            '<path d="M-60,-120 L-18,-70 M60,-120 L18,-70" stroke="#ffb300" stroke-width="4" stroke-linecap="round" opacity=".8"/>'
-            + "".join(segs)
-        )
-    if kind == "lens":
-        return (
-            '<path d="M0,-96 L64,-70 L64,-10 C64,40 30,70 0,86 C-30,70 -64,40 -64,-10 L-64,-70 Z" fill="none" stroke="#b3200e" stroke-width="3"/>'
-            '<path d="M0,-80 L50,-60 L50,-12 C50,28 24,52 0,66 C-24,52 -50,28 -50,-12 L-50,-60 Z" fill="#ff5e00" fill-opacity=".12"/>'
-            '<circle cx="-6" cy="-14" r="30" fill="none" stroke="#ffd166" stroke-width="5"/>'
-            '<path d="M16,8 L46,38" stroke="#ffd166" stroke-width="9" stroke-linecap="round"/>'
-            '<g opacity=".9"><rect x="-30" y="-16" width="48" height="3" fill="#fff4d6">'
-            '<animate attributeName="y" values="-40;12;-40" dur="2.6s" repeatCount="indefinite"/></rect></g>'
-        )
-    if kind == "mask":
-        rays = "".join(
-            f'<path d="M0,0 L{f1(math.cos(math.radians(a)) * 72)},{f1(math.sin(math.radians(a)) * 72)}" stroke="#ff7b00" stroke-width="2" opacity=".45"/>'
-            for a in range(0, 360, 30)
-        )
-        return (
-            f'<g>{rays}<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="24s" repeatCount="indefinite"/></g>'
-            '<path d="M-70,0 C-40,-46 40,-46 70,0 C40,46 -40,46 -70,0 Z" fill="#140a06" stroke="#ffb300" stroke-width="4"/>'
-            '<circle r="22" fill="url(#cardHot)"><animate attributeName="r" values="18;24;18" dur="2.2s" repeatCount="indefinite"/></circle>'
-            '<circle r="8" fill="#140a06"/><circle cx="5" cy="-5" r="3" fill="#fff4d6"/>'
-            '<path d="M0,-58 L8,-40 L0,-46 L-8,-40 Z M0,58 L8,40 L0,46 L-8,40 Z" fill="#ffd166"/>'
-        )
-    # "forge" — anvil + rising spark
-    return (
-        '<path d="M-64,0 L64,0 L44,22 L14,22 L20,60 L-20,60 L-14,22 L-44,22 Z" fill="#2b1810" stroke="#ff7b00" stroke-width="3"/>'
-        '<path d="M-70,72 L70,72" stroke="#b3200e" stroke-width="6" stroke-linecap="round"/>'
-        + "".join(
-            f'<circle cx="{dx}" cy="-6" r="3" fill="#ffd166"><animate attributeName="cy" values="-6;-110" dur="{d}s" begin="{b}s" repeatCount="indefinite"/>'
-            f'<animate attributeName="opacity" values="1;0" dur="{d}s" begin="{b}s" repeatCount="indefinite"/></circle>'
-            for dx, d, b in [(-20, 1.8, 0), (6, 2.2, 0.5), (24, 1.6, 0.9), (-6, 2.0, 1.3)]
-        )
-    )
-
-
-def project_card(p: dict) -> str:
-    W, H = 600, 300
-    chips, cx = [], 32
-    for chip in p["stack"]:
-        w = len(chip) * 7.6 + 22
-        chips.append(
-            f'<g transform="translate({cx:.1f},244)"><rect width="{w:.1f}" height="26" rx="13" fill="#2b1208" stroke="#5c1a0b"/>'
-            f'<text x="{w / 2:.1f}" y="17.5" text-anchor="middle" class="chip">{esc(chip)}</text></g>'
-        )
-        cx += w + 8
-    bullets = "".join(
-        f'<text x="32" y="{150 + i * 27}" class="body"><tspan fill="#ff7b00">▸ </tspan>{esc(b)}</text>'
-        for i, b in enumerate(p["points"])
-    )
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{esc(p['title'])} — {esc(p['tagline'])}">
-<defs><style>
-  {fonts_css("cinzel900", "mono400")}
-  .title{{font-family:Cinzel,serif;font-weight:900;font-size:30px;letter-spacing:3px}}
-  .tag{{font-family:JBMono,monospace;font-size:13px;fill:#ff9a3c}}
-  .body{{font-family:JBMono,monospace;font-size:13.5px;fill:#f3dcc4}}
-  .chip{{font-family:JBMono,monospace;font-size:12px;fill:#ffd166}}
-  .kicker{{font-family:JBMono,monospace;font-size:11px;fill:#b08a6e;letter-spacing:3px}}
-</style>
-<linearGradient id="cardHot" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e63900"/><stop offset="1" stop-color="#ffd166"/></linearGradient>
-<linearGradient id="cardTitle" x1="0" x2="1"><stop offset="0" stop-color="#fff4d6"/><stop offset=".5" stop-color="#ffb300"/><stop offset="1" stop-color="#ff5e00"/></linearGradient>
-<radialGradient id="cardGlow" cx=".86" cy=".45" r=".5"><stop offset="0" stop-color="#ff5e00" stop-opacity=".28"/><stop offset="1" stop-color="#ff5e00" stop-opacity="0"/></radialGradient>
-<linearGradient id="edge" x1="0" x2="1"><stop offset="0" stop-color="#ff5e00" stop-opacity="0"/><stop offset=".5" stop-color="#ffd166"/><stop offset="1" stop-color="#ff5e00" stop-opacity="0"/></linearGradient>
-<clipPath id="cc"><rect width="{W}" height="{H}" rx="16"/></clipPath>
-</defs>
-<g clip-path="url(#cc)">
-  <rect width="{W}" height="{H}" fill="#120906"/>
-  <rect width="{W}" height="{H}" fill="url(#cardGlow)"/>
-  <rect y="0" width="220" height="3" fill="url(#edge)"><animate attributeName="x" values="-220;{W}" dur="3.5s" repeatCount="indefinite"/></rect>
-  <rect y="{H - 3}" width="220" height="3" fill="url(#edge)"><animate attributeName="x" values="{W};-220" dur="3.5s" repeatCount="indefinite"/></rect>
-  <g transform="translate(512,140)">{_emblem(p['emblem'])}</g>
-  <text x="32" y="46" class="kicker">{esc(p['kicker'])}</text>
-  <text x="30" y="86" class="title" fill="url(#cardTitle)">{esc(p['title'])}</text>
-  <text x="32" y="112" class="tag">{esc(p['tagline'])}</text>
-  {bullets}
-  {"".join(chips)}
-  <rect width="{W}" height="{H}" rx="16" fill="none" stroke="#3a1408" stroke-width="2"/>
-</g>
-</svg>"""
-
-
-# ══════════════════════════════════════════════════════════════════
 #  SECTION HEADERS · DIVIDER · FOOTER
 # ══════════════════════════════════════════════════════════════════
 def section_header(label: str, index: str) -> str:
@@ -508,68 +409,12 @@ def footer() -> str:
 </svg>"""
 
 
-PROJECTS = [
-    {
-        "slug": "vertebrae",
-        "kicker": "ANDROID · ON-DEVICE AI",
-        "title": "VERTEBRAE",
-        "tagline": "yoga motor-skill coach & wellness companion",
-        "points": [
-            "Live pose scoring — MediaPipe + CameraX",
-            "Joint-angle biomechanics, offline voice cues",
-            "Mood/sleep tracking, Room DB — zero network",
-        ],
-        "stack": ["Kotlin", "Compose", "MediaPipe", "Room"],
-        "emblem": "spine",
-    },
-    {
-        "slug": "apk-lens",
-        "kicker": "SECURITY · MACHINE LEARNING",
-        "title": "APK LENS",
-        "tagline": "x-ray an Android APK before you install it",
-        "points": [
-            "Manifest, certs & bytecode via Androguard",
-            "Random-forest risk model + VirusTotal",
-            "0–10 score: SAFE → CRITICAL, install guard",
-        ],
-        "stack": ["Python", "Streamlit", "scikit-learn"],
-        "emblem": "lens",
-    },
-    {
-        "slug": "maaya26",
-        "kicker": "WEB · UI/UX",
-        "title": "MAAYA '26",
-        "tagline": "the Eclectria portal for PES University's fest",
-        "points": [
-            "Event portal for MAAYA 2026 · Eclectria",
-            "Collage-zine visual identity, hyper-styled UI",
-            "Home of Jago, the fest mascot",
-        ],
-        "stack": ["Web", "UI/UX", "Vercel"],
-        "emblem": "mask",
-    },
-    {
-        "slug": "next",
-        "kicker": "COMING SOON",
-        "title": "NEXT BUILD",
-        "tagline": "the next build is already heating up",
-        "points": [
-            "Spring Boot services, built to scale",
-            "LangGraph agents that actually ship",
-            "Watch this space — or star to follow",
-        ],
-        "stack": ["Spring Boot", "LangGraph", "Kotlin"],
-        "emblem": "forge",
-    },
-]
-
 SECTIONS = [
     ("boot", "BOOT SEQUENCE", "01 / ./gradlew bootRun"),
     ("arsenal", "TECH ARSENAL", "02 / stack"),
-    ("projects", "FEATURED BUILDS", "03 / projects"),
-    ("forge", "THE FORGE", "04 / stats"),
-    ("inferno", "INFERNO", "05 / contributions"),
-    ("connect", "SUMMON ME", "06 / contact"),
+    ("forge", "THE FORGE", "03 / stats"),
+    ("inferno", "INFERNO", "04 / contributions"),
+    ("connect", "SUMMON ME", "05 / contact"),
 ]
 
 SOCIAL_ICONS = [
@@ -603,8 +448,6 @@ def main():
         "divider.svg": divider(),
         "footer.svg": footer(),
     }
-    for p in PROJECTS:
-        out[f"projects/{p['slug']}.svg"] = project_card(p)
     for slug, label, idx in SECTIONS:
         out[f"headers/{slug}.svg"] = section_header(label, idx)
     for slug, label, path_d in SOCIAL_ICONS:

@@ -25,7 +25,7 @@
   <img src="assets/boot-terminal.svg" width="100%" alt="Spring Boot style boot log" />
 </p>
 
-<!-- ═════════════════════════════  03 · ARSENAL  ═════════════════════════════ -->
+<!-- ═════════════════════════════  02 · ARSENAL  ═════════════════════════════ -->
 <img src="assets/headers/arsenal.svg" width="100%" alt="Tech arsenal" />
 
 <p align="center"><sub><b>⚙️ BACKEND</b></sub><br/>
@@ -48,33 +48,21 @@
   <img src="https://skillicons.dev/icons?i=git,github,githubactions,vercel&theme=dark" />
 </p>
 
-<!-- ═════════════════════════════  04 · PROJECTS  ═════════════════════════════ -->
-<img src="assets/headers/projects.svg" width="100%" alt="Featured builds" />
-
-<p align="center">
-  <a href="https://github.com/sreevats30/vertebrae"><img src="assets/projects/vertebrae.svg" width="49%" alt="Vertebrae — on-device yoga coach (Kotlin, Compose, MediaPipe)" /></a>
-  <a href="https://github.com/sreevats30/apk-lens"><img src="assets/projects/apk-lens.svg" width="49%" alt="APK Lens — static security analysis for Android APKs" /></a>
-</p>
-<p align="center">
-  <a href="https://github.com/sreevats30/maaya26"><img src="assets/projects/maaya26.svg" width="49%" alt="MAAYA '26 — Eclectria fest portal" /></a>
-  <a href="https://github.com/sreevats30?tab=repositories"><img src="assets/projects/next.svg" width="49%" alt="Next build — coming soon" /></a>
-</p>
-
-<!-- ═════════════════════════════  05 · STATS  ═════════════════════════════ -->
+<!-- ═════════════════════════════  03 · STATS  ═════════════════════════════ -->
 <img src="assets/headers/forge.svg" width="100%" alt="The forge — stats" />
 
 <p align="center">
   <img src="generated/phoenix-stats.svg" width="100%" alt="GitHub stats: streak, contributions, languages, phoenix rank" />
 </p>
 
-<!-- ═════════════════════════════  06 · INFERNO  ═════════════════════════════ -->
+<!-- ═════════════════════════════  04 · INFERNO  ═════════════════════════════ -->
 <img src="assets/headers/inferno.svg" width="100%" alt="Inferno — contribution graph" />
 
 <p align="center">
   <img src="generated/phoenix-inferno.svg" width="100%" alt="Contribution graph being set alight by a phoenix" />
 </p>
 
-<!-- ═════════════════════════════  07 · CONNECT  ═════════════════════════════ -->
+<!-- ═════════════════════════════  05 · CONNECT  ═════════════════════════════ -->
 <img src="assets/headers/connect.svg" width="100%" alt="Summon me" />
 
 <p align="center">
