@@ -54,7 +54,7 @@
   <rect x="0" y="276" width="11.6" height="8" rx="4" fill="url(#rk)">
     <animate attributeName="width" from="0" to="11.6" dur="1.4s" fill="freeze"/></rect>
 </g>
-<text x="330" y="304" class="pct" font-size="10">forged 06 Dec 2026 · refreshes daily</text>
+<text x="330" y="304" class="pct" font-size="10">forged 07 Dec 2026 · refreshes daily</text>
 
 <rect width="1000" height="320" rx="16" fill="none" stroke="#3a1408" stroke-width="2"/>
 <line x1="300" y1="36" x2="300" y2="284" stroke="#2b1810"/><line x1="650" y1="36" x2="650" y2="284" stroke="#2b1810"/>
